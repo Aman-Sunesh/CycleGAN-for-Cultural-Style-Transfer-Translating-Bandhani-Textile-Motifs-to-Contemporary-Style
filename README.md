@@ -187,3 +187,7 @@ python infer.py --input data/val/bandhani --output outputs/bandhani_a2b --checkp
 ```
 
 `infer.py` uses the original epoch-200 A-to-B weights by default. `models.py` also contains `GeneratorV2`, which adds gated multiscale skips, bottleneck attention, and resize-convolution upsampling to preserve motif detail and reduce checkerboard artifacts. V2's new layers must be trained before inference; see `ARCHITECTURE.md` for the warm-start and training notes. `make_contact_sheet.py` builds a labeled input/output overview from the inference manifest.
+
+## Visual Demo
+
+See the [Set 02 Bandhani-to-contemporary gallery](demo/bandhani_set_02/README.md) for 12 additional side-by-side examples and a downloadable PDF.
