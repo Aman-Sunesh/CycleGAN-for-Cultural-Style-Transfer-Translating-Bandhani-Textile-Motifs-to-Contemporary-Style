@@ -176,3 +176,14 @@ Open the provided URL or public share link to upload your own images.
 - **Unstable losses**? Try lowering the learning rate to 1e-4 or adding a history buffer for the discriminator.
 - **Mode collapse**? Increase cycle weight (λ_cycle) or add stronger identity loss.
 - **Artifacts**? Check your data balance and augmentations. Ensure both domains have sufficient variety.
+
+
+## Updated Inference and Architecture
+
+Run the released Bandhani-to-contemporary generator over a folder of images:
+
+```powershell
+python infer.py --input data/val/bandhani --output outputs/bandhani_a2b --checkpoint checkpoint_gen_a_epoch200.pth --model legacy --tta flip4 --content-preserve 0.15 --limit 40
+```
+
+`infer.py` uses the original epoch-200 A-to-B weights by default. `models.py` also contains `GeneratorV2`, which adds gated multiscale skips, bottleneck attention, and resize-convolution upsampling to preserve motif detail and reduce checkerboard artifacts. V2's new layers must be trained before inference; see `ARCHITECTURE.md` for the warm-start and training notes. `make_contact_sheet.py` builds a labeled input/output overview from the inference manifest.
